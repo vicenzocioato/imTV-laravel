@@ -1,0 +1,228 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --step: 11vw;
+    --ancora: 24vw;
+    --icone: 12vh;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: "SCE-PS3 Rodin LATIN Regular", "Segoe UI", Arial, sans-serif;
+    font-weight: normal;
+    color: white;
+    background: linear-gradient(160deg, #0b1f4a 0%, #1b4b9a 55%, #0b1f4a 100%);
+    text-shadow: 0 0 0.6vh rgba(0, 0, 0, 0.55);
+    user-select: none;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+#root {
+    --i: 6;
+    position: fixed;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+#root.visivel {
+    opacity: 1;
+    visibility: visible;
+}
+
+#time {
+    position: absolute;
+    top: 4vh;
+    right: 4vw;
+    display: flex;
+    gap: 1.2vw;
+    font-size: 2.6vh;
+    letter-spacing: 0.05em;
+}
+
+#hotbar {
+    position: absolute;
+    top: 24vh;
+    left: 0;
+    display: flex;
+    transform: translateX(calc(var(--ancora) - var(--i) * var(--step) - var(--step) / 2));
+    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.item-xmb {
+    position: relative;
+    flex: 0 0 var(--step);
+    height: var(--icone);
+    display: flex;
+    justify-content: center;
+    opacity: 0.55;
+    transition: opacity 0.3s ease;
+}
+
+.item-xmb.selecionado {
+    opacity: 1;
+}
+
+.icone {
+    width: var(--icone);
+    height: var(--icone);
+    transform: scale(0.7);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.icone img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.item-xmb.selecionado .icone {
+    transform: scale(1);
+    filter: drop-shadow(0 0 1.2vh rgba(255, 255, 255, 0.7));
+}
+
+.item-xmb.sub-ativo .icone {
+    transform: translateY(-10vh) scale(0.75);
+    opacity: 0.6;
+    filter: none;
+}
+
+.categoria {
+    position: absolute;
+    top: calc(var(--icone) + 1vh);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 2.2vh;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.item-xmb.selecionado .categoria {
+    opacity: 1;
+}
+
+.item-xmb.sub-ativo .categoria {
+    opacity: 0;
+}
+
+.sub-item {
+    position: absolute;
+    top: calc(var(--icone) + 7vh);
+    left: 50%;
+    display: flex;
+    align-items: center;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.sub-item img {
+    width: 9vh;
+    height: 9vh;
+    object-fit: contain;
+    flex: none;
+}
+
+.sub-item span {
+    position: absolute;
+    left: calc(100% + 1.2vw);
+    white-space: nowrap;
+    font-size: 2.2vh;
+    opacity: 0.75;
+    transition: font-size 0.25s ease, opacity 0.25s ease, text-shadow 0.25s ease;
+}
+
+.item-xmb.selecionado .sub-item {
+    opacity: 1;
+}
+
+.item-xmb.sub-ativo .sub-item {
+    transform: translate(-50%, -17vh);
+}
+
+.item-xmb.sub-ativo .sub-item span {
+    font-size: 2.8vh;
+    opacity: 1;
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 10px #f1f1f1,
+        0 0 20px #f5f9f9,
+        0 0 40px #ffffff;
+}
+
+#overlay-jogo {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+}
+
+#overlay-jogo iframe {
+    width: 75%;
+    height: 70vh;
+    border: none;
+}
+
+#overlay-jogo button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 10%;
+    width: 10%;
+    color: white;
+    background-color: black;
+    border: none;
+    border-bottom-left-radius: 25px;
+    font-size: x-large;
+    cursor: pointer;
+}
+
+#overlay-jogo button:hover {
+    background-color: rgb(83, 81, 81);
+}
+
+#aviso {
+    position: absolute;
+    top: 50%;
+    left: 5vw;
+    right: 5vw;
+    transform: translateY(-50%);
+    font-size: 15pt;
+    text-align: left;
+}
+
+#logo {
+    position: absolute;
+    right: 0;
+    top: 45%;
+    height: 150px;
+}
+
+#logo,
+#aviso {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PS3 XMB</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://db.onlinewebfonts.com/c/3c9a33e9913448d684afff5b4b0cc59c?family=SCE-PS3+Rodin+LATIN+Regular"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body id="body">
+  <video autoplay loop class="background" muted playsinline disablepictureinpicture>
+    <source src="vid.mp4" type="video/mp4">
+  </video>
+
+  <div id="root">
+    <div id="time">
+      <span id="data"></span>
+      <span id="hora"></span>
+    </div>
+
+    <div id="hotbar">
+      <div class="item-xmb">
+        <div class="icone"><img src="svg/inicio.svg" alt=""></div>
+        <span class="categoria">Usuários</span>
+        <div class="sub-item">
+          <img src="svg/newUser.svg" alt="">
+          <span>Adicionar usuário</span>
+        </div>
+      </div>
+
+      <div class="item-xmb">
+        <div class="icone"><img src="svg/config.svg" alt=""></div>
+        <span class="categoria">Configurações</span>
+        <div class="sub-item">
+          <img src="svg/fix.svg" alt="">
+          <span>Configurar sistema</span>
+        </div>
+      </div>
+
+      <div class="item-xmb">
+        <div class="icone"><img src="svg/foto.svg" alt=""></div>
+        <span class="categoria">Foto</span>
+        <div class="sub-item">
+          <img src="svg/foto.svg" alt="">
+          <span>Galeria</span>
+        </div>
+      </div>
+
+      <div class="item-xmb">
+        <div class="icone"><img src="svg/musica.svg" alt=""></div>
+        <span class="categoria">Música</span>
+        <div class="sub-item">
+          <img src="svg/playlist.svg" alt="">
+          <span>Playlist</span>
+        </div>
+      </div>
+
+      <div class="item-xmb">
+        <div class="icone"><img src="svg/filmes.svg" alt=""></div>
+        <span class="categoria">Vídeo</span>
+        <div class="sub-item">
+          <img src="svg/newFilme.svg" alt="">
+          <span>Adicionar filme</span>
+        </div>
+      </div>
+
+      <div class="item-xmb">
+        <div class="icone"><img src="svg/stream.svg" alt=""></div>
+        <span class="categoria">Serviços de TV/vídeo</span>
+        <div class="sub-item">
+          <img src="svg/yt.svg" alt="">
+          <span>YouTube</span>
+        </div>
+      </div>
+
+      <div class="item-xmb">
+        <div class="icone"><img src="svg/jogo.svg" alt=""></div>
+        <span class="categoria">Jogo</span>
+        <div class="sub-item" data-acao="crash">
+          <img src="Crash Bandicoot.png" alt="">
+          <span>Crash Bandicoot</span>
+        </div>
+      </div>
+
+      <div class="item-xmb">
+        <div class="icone"><img src="svg/rede.svg" alt=""></div>
+        <span class="categoria">Rede</span>
+        <div class="sub-item">
+          <img src="svg/www.svg" alt="">
+          <span>Navegador de internet</span>
+        </div>
+      </div>
+
+      <div class="item-xmb">
+        <div class="icone"><img src="svg/psn.svg" alt=""></div>
+        <span class="categoria">PlayStation™Network</span>
+        <div class="sub-item">
+          <img src="svg/psn (2).svg" alt="">
+          <span>Conquistas</span>
+        </div>
+      </div>
+
+      <div class="item-xmb">
+        <div class="icone"><img src="svg/amigos.svg" alt=""></div>
+        <span class="categoria">Amigos</span>
+        <div class="sub-item">
+          <img src="svg/newAmigo.svg" alt="">
+          <span>Adicionar amizade</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="aviso">AVISO: ESTA É APENAS UMA RELEITURA DA INTERFACE ORIGINAL DO PS3, E NÃO UMA CRIAÇÃO ORIGINAL. TODOS OS DIREITOS DE IMAGEM E CRIAÇÃO SÃO RESERVADOS À SONY.</div>
+  <img src="svg/start.png" alt="" id="logo">
+  <script src="script.js"></script>
+</body>
+
+</html>
