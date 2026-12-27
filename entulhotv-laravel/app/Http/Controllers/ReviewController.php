@@ -9,15 +9,29 @@ use Illuminate\Support\Facades\Http;
 
 class ReviewController extends Controller
 {
-    public function getById($id)
+    public function getById(Request $request)
     {
+        $id = $request->validate(['id' => ['required', 'regex:/^(tt\d+|\d+)$/']])['id'];
+
+        $tmdb = Http::withToken(config('services.tmdb.token'))
+            ->baseUrl('https://api.themoviedb.org/3');
+
+        // ID do IMDb usa /find; ID numérico é do próprio TMDB
+        $filme = str_starts_with($id, 'tt')
+            ? $tmdb->get("/find/{$id}", ['external_source' => 'imdb_id', 'language' => 'pt-BR'])
+                ->json('movie_results.0')
+            : $tmdb->get("/movie/{$id}", ['language' => 'pt-BR'])->json();
+
+        abort_if(empty($filme['title']), 404, 'Filme não encontrado');
+
         $reviews = Review::with('user:id,nome')
             ->where('filme_id', $id)
             ->latest()
             ->get();
 
-        return response()->json($reviews);
+        $minha = $reviews->firstWhere('user_id', Auth::id());
 
+        return view('reviews.show', compact('filme', 'reviews', 'minha', 'id'));
     }
 
     public function store(Request $request)
@@ -38,39 +52,31 @@ class ReviewController extends Controller
 
     public function edit(Request $request, $id)
     {
+        $review = Review::findOrFail($id);
+        abort_if($review->user_id !== $request->user()->id, 403);
 
-        $review = Review::find($id);
-        $user_id = Auth::user()->id;
+        $review->update($request->validate([
+            'estrelas' => ['required', 'integer', 'between:1,5'],
+            'texto' => ['required', 'string', 'max:1000'],
+        ]));
 
-        if ($user_id != $review->user_id) {
-            return response()->json(['erro' => '401', 'msg' => 'não autorizado']);
-        }
-        if (!$review) {
-            return response()->json(['erro' => '404', 'msg' => 'não encontrado']);
-        }
-
-
-
+        return response()->json($review);
     }
 
-    public function delete($id)
+    public function delete(Request $request, $id)
+    {
+        $review = Review::findOrFail($id);
+        abort_if($review->user_id !== $request->user()->id, 403);
+
+        $review->delete();
+
+        return response()->json(['ok' => true]);
+    }
+
+    public function populares()
     {
 
-        $review = Review::find($id);
-        $user_id = Auth::user()->id;
-
-        if ($user_id != $review->user_id) {
-            return response()->json(['erro' => '401', 'msg' => 'não autorizado']);
-        }
-        if (!$review) {
-            return response()->json(['erro' => '404', 'msg' => 'não encontrado']);
-        }
-
-    }
-
-    public function populares(){
-
-        $tmdb = fn () => Http::withToken(config('services.tmdb.token'))
+        $tmdb = fn() => Http::withToken(config('services.tmdb.token'))
             ->baseUrl('https://api.themoviedb.org/3');
 
         $populares = $tmdb()->get('/movie/popular', ['language' => 'pt-BR'])

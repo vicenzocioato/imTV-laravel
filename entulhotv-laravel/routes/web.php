@@ -20,9 +20,8 @@ Route::get('/criaConta', function () {
 Route::post('/register', [UsuarioController::class, 'register']);
 Route::post('/login', [UsuarioController::class, 'login']);
 
-Route::get('/home', function () {
-    return view('feed.home');
-})->middleware('auth');
+Route::get('/home', function () {return view('feed.home');})->middleware('auth');
+
 
 Route::get('/watch', [filmeController::class, 'watch'])->middleware('auth');
 Route::get('/filme/reviews', [filmeController::class, 'reviews'])->middleware('auth');
@@ -32,8 +31,9 @@ Route::post('/comentar', [ComentarioController::class, 'store'])->middleware('au
 Route::delete('/comentarios/delete/{id}', [ComentarioController::class, 'delete'])->middleware('auth');
 Route::put('/comentarios/edit/{id}', [ComentarioController::class, 'edit'])->middleware('auth');
 
-Route::get('/reviews/{id}', [ReviewController::class,'getById'])->middleware('auth');
+Route::get('/reviews', [ReviewController::class,'getById'])->middleware('auth');
 Route::post('/reviews/create', [ReviewController::class, 'store'])->middleware('auth');
 Route::post('/reviews/edit/{id}', [ReviewController::class, 'edit'])->middleware('auth');
 Route::delete('/reviews/delete/{id}', [ReviewController::class, 'delete'])->middleware('auth');
 Route::get('/populares', [ReviewController::class, 'populares']);
+
