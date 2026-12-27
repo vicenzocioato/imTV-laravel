@@ -1,0 +1,124 @@
+:root {
+    --noite: #0E1524;
+    --superficie: #18223A;
+    --borda: #33415F;
+    --lua: #FF8A3D;
+    --neve: #EEF2F8;
+    --nevoa: #9AA7BD;
+    color-scheme: dark
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--noite);
+    color: var(--neve);
+    font: 16px/1.5 Figtree, sans-serif
+}
+
+h1,
+.logo {
+    font-family: Sora, sans-serif;
+    letter-spacing: -.02em;
+    line-height: 1.2
+}
+
+a {
+    color: var(--lua)
+}
+
+:focus-visible {
+    outline: 2px solid var(--lua);
+    outline-offset: 2px
+}
+
+input,
+button {
+    font: inherit;
+    color: inherit
+}
+
+input {
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 99px;
+    padding: 11px 20px;
+    min-width: 0
+}
+
+button {
+    cursor: pointer
+}
+
+.botao {
+    background: var(--lua);
+    color: var(--noite);
+    border: 0;
+    border-radius: 99px;
+    padding: 12px 24px;
+    font-weight: 700
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--neve);
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 700
+}
+
+.logo b {
+    color: var(--lua);
+    font-size: .7em;
+    margin-left: -6px
+}
+
+.marca {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--lua);
+    display: grid;
+    place-items: center
+}
+
+.marca::after {
+    content: "";
+    border-left: 12px solid var(--noite);
+    border-block: 7px solid transparent;
+    margin-left: 3px
+}
+
+.entrada {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 24px 8%;
+    background: url(https://picsum.photos/id/29/1600/900) center/cover fixed var(--noite)
+}
+
+.card {
+    width: 380px;
+    max-width: 100%;
+    background: var(--noite);
+    border-radius: 28px;
+    padding: 36px
+}
+
+.card form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px
+}
+
+@media (max-width:600px) {
+    .entrada {
+        justify-content: center;
+        padding: 16px
+    }
+}
