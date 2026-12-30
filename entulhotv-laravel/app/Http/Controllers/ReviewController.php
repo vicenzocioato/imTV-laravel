@@ -16,7 +16,6 @@ class ReviewController extends Controller
         $tmdb = Http::withToken(config('services.tmdb.token'))
             ->baseUrl('https://api.themoviedb.org/3');
 
-        // ID do IMDb usa /find; ID numérico é do próprio TMDB
         $filme = str_starts_with($id, 'tt')
             ? $tmdb->get("/find/{$id}", ['external_source' => 'imdb_id', 'language' => 'pt-BR'])
                 ->json('movie_results.0')
@@ -99,5 +98,11 @@ class ReviewController extends Controller
         return view('reviews.explore', compact('filmes'));
     }
 
+    public function getMine()
+    {
+
+        $id = Auth::user()->id;
+        $reviews = Review::where('user_id', $id)->get();
+    }
 
 }

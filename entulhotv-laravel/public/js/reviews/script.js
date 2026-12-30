@@ -1,7 +1,6 @@
 const form = document.querySelector('#form-review');
 const token = document.querySelector('meta[name="csrf-token"]').content;
-let editando = null; // id da review em edição; null = nova
-
+let editando = null; 
 async function enviar(url, method, dados) {
     const resposta = await fetch(url, {
         method,
